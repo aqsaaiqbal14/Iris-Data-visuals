@@ -1,165 +1,103 @@
-# 🌸 Iris Dataset — Exploratory Data Analysis & Classification
+# Iris Dataset — Exploratory Data Analysis
 
-![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python)
-![Pandas](https://img.shields.io/badge/Pandas-2.0-green?logo=pandas)
-![Seaborn](https://img.shields.io/badge/Seaborn-0.12-orange)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.3-red?logo=scikit-learn)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
+![Pandas](https://img.shields.io/badge/Pandas-green?logo=pandas)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-orange)
+![Seaborn](https://img.shields.io/badge/Seaborn-teal)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
 ---
 
-## 📌 Task Objective
+## Task Objective
 
-Perform a complete **Exploratory Data Analysis (EDA)** on the famous **Iris dataset**, then train and evaluate a machine learning classification model to predict iris species based on flower measurements.
-
-**Core Goals:**
-- Understand the structure and quality of the dataset
-- Visualize distributions, relationships, and outliers
-- Build and evaluate a K-Nearest Neighbors (KNN) classifier
-- Draw meaningful conclusions from data and model results
+Perform Exploratory Data Analysis (EDA) on the classic **Iris dataset** using Python. The goal is to understand the dataset structure, summarize it statistically, and visualize patterns using **matplotlib** and **seaborn**.
 
 ---
 
-## 📂 Repository Structure
+## Skills Practiced
 
-```
-iris-eda-classification/
-│
-├── iris_eda_notebook.ipynb   # Main Jupyter Notebook (full analysis)
-├── README.md                 # This file
-│
-└── plots/                    # Saved visualizations
-    ├── scatter_plot.png
-    ├── histogram.png
-    ├── boxplot.png
-    ├── pairplot.png
-    ├── heatmap.png
-    ├── confusion_matrix.png
-    └── knn_k_optimization.png
-```
-
----
-
-## 📊 Dataset Description
-
-The **Iris dataset** is one of the most well-known datasets in machine learning, originally introduced by statistician Ronald Fisher in 1936.
-
-| Property       | Details                                       |
-|----------------|-----------------------------------------------|
-| Samples        | 150 (50 per species)                          |
-| Features       | 4 numerical (sepal/petal length & width)      |
-| Target Classes | 3 (Setosa, Versicolor, Virginica)             |
-| Missing Values | None                                          |
-| Source         | `seaborn.load_dataset('iris')`                |
-
-**Features:**
-- `sepal_length` — Length of the sepal in cm
-- `sepal_width` — Width of the sepal in cm
-- `petal_length` — Length of the petal in cm
-- `petal_width` — Width of the petal in cm
-- `species` — Target label (setosa / versicolor / virginica)
-
----
-
-## 🔍 My Approach
-
-### Step 1 — Data Loading & Inspection
-- Loaded dataset using `seaborn`
-- Inspected shape, column types, and statistical summary
-- Verified class balance (50 samples each)
-
-### Step 2 — Data Cleaning
-- Checked for missing values → **None found**
-- Checked for duplicate rows → **3 duplicates removed**
-- Encoded target labels numerically for model compatibility
-
-### Step 3 — Exploratory Data Analysis
-Created 5 types of visualizations:
-
-| Chart | Purpose |
+| Skill | What Was Done |
 |---|---|
-| **Scatter Plot** | Identify clusters and relationships between features |
-| **Histogram** | Understand distribution shape per species |
-| **Box Plot** | Detect outliers and compare value spread |
-| **Pair Plot** | Visualize all pairwise feature combinations |
-| **Correlation Heatmap** | Quantify inter-feature relationships |
-
-### Step 4 — Model Training
-- Algorithm: **K-Nearest Neighbors (KNN)**
-- Split: 80% training / 20% testing (stratified)
-- Hyperparameter tuning: tested k = 1 to 20
-
-### Step 5 — Evaluation
-- Accuracy Score
-- Classification Report (Precision, Recall, F1-Score)
-- Confusion Matrix
-- K vs Accuracy optimization curve
+| **Data Loading & Inspection** | Loaded dataset, checked shape, columns, data types, missing values |
+| **Basic Data Summarization** | Used `.describe()`, `.value_counts()`, `.groupby()` mean |
+| **Visualization** | Created Scatter Plot, Histogram, and Box Plot |
 
 ---
 
-## 📈 Results & Insights
+##  Dataset Description
 
-### Model Performance
-
-| Metric      | Score     |
-|-------------|-----------|
-| Accuracy    | **~97%**  |
-| Best K      | 5–7       |
-| Weakest Class | Versicolor (slight overlap with Virginica) |
-
-### Key EDA Insights
-
-1. **Petal features are more powerful than sepal features** for distinguishing species
-2. **Setosa** is always clearly separable from the other two species
-3. **Versicolor and Virginica** share some overlap in sepal measurements
-4. **Petal length and petal width** are highly correlated (r = 0.96)
-5. The dataset is **perfectly balanced** — no class imbalance issues
-6. **No missing or null values** — minimal data cleaning required
+| Property | Detail |
+|---|---|
+| **Name** | Iris Dataset |
+| **Total Samples** | 150 flowers |
+| **Features** | sepal_length, sepal_width, petal_length, petal_width |
+| **Target Classes** | 3 species — setosa, versicolor, virginica |
+| **Samples per Class** | 50 each (perfectly balanced) |
+| **Missing Values** | None |
+| **Source** | `sklearn.datasets.load_iris()` |
 
 ---
 
-## 🛠️ Technologies Used
+##  Files in This Repository
 
-| Library         | Purpose                            |
-|-----------------|------------------------------------|
-| `pandas`        | Data loading, inspection, cleaning |
-| `numpy`         | Numerical operations               |
-| `matplotlib`    | Base plotting engine               |
-| `seaborn`       | Statistical visualizations         |
-| `scikit-learn`  | Model training & evaluation        |
+| File | Description |
+|---|---|
+| `iris_eda.ipynb` | Jupyter Notebook with all steps and chart outputs |
+| `README.md` | This file — project summary |
 
 ---
 
-## 🚀 How to Run
+##  My Approach
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/iris-eda-classification.git
-   cd iris-eda-classification
-   ```
+### Step 1 — Load the Dataset
+Loaded the Iris dataset from `sklearn.datasets` and converted it into a **pandas DataFrame** with proper column names and species labels.
 
-2. **Install dependencies**
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-   ```
+### Step 2 — Inspect the Data
+Checked `.shape`, `.columns`, `.dtypes`, `.head()` and confirmed **zero missing values** across all columns.
 
-3. **Launch Jupyter Notebook**
-   ```bash
-   jupyter notebook iris_eda_notebook.ipynb
-   ```
+### Step 3 — Summarize the Data
+- Used `.describe()` to get min, max, mean, and standard deviation
+- Used `.value_counts()` to confirm equal class distribution
+- Used `.groupby('species').mean()` to compare average measurements per species
 
-4. **Run all cells** — `Kernel → Restart & Run All`
-
----
-
-## 👤 Author
-
-**Your Name**
-- Internship Task 1 — Data Science & Machine Learning
-- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+### Step 4 — Visualize the Data
+Created 3 visualizations to explore patterns:
+- **Scatter Plot** — relationship between petal length and petal width
+- **Histogram** — distribution of all 4 features across species
+- **Box Plot** — spread, range, and outliers per species
 
 ---
 
-## 📄 License
+##  Visualizations Created
 
-This project is open source and available under the [MIT License](LICENSE).
+### Scatter Plot
+- Plotted **petal length vs petal width** colored by species
+- Setosa forms a clearly separate cluster from versicolor and virginica
+- Shows petal features are strong separators between species
+
+###  Histogram
+- Shows how each of the 4 features is distributed across all 3 species
+- Petal length shows **3 clearly distinct peaks** — one per species
+- Sepal width follows a roughly normal distribution
+
+###  Box Plot
+- Compares the spread and outliers of each feature side by side per species
+- Setosa consistently shows the **smallest petal values**
+- Virginica has the **widest spread** across features
+
+---
+
+##  Key Insights
+
+1. **Petal features** (length & width) separate species far better than sepal features
+2. **Setosa** is always clearly distinct and easiest to identify
+3. **Versicolor and Virginica** overlap slightly in sepal measurements
+4. The dataset is **perfectly balanced** — 50 samples per species
+5. **No missing values** — the dataset is clean with no preprocessing needed
+6. **Petal length** is the single most informative feature for classification
+
+
+
+---
+
+ Data Science Internship — Task 1
